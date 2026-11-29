@@ -40,6 +40,7 @@ IC = {
     "flat": "https://ic.hooclinic.co.kr/clinicPrice/clinicView.php?i=9299",
     "tag": "https://ic.hooclinic.co.kr/clinicPrice/clinicView.php?i=10478",
     "syr": "https://ic.hooclinic.co.kr/clinicPrice/clinicView.php?i=9314",
+    "seb": "https://ic.hooclinic.co.kr/clinicPrice/clinicView.php?i=9318",
     "info_flat": "https://drjeewon.kr/flat-wart/",
     "info_growth": "https://drjeewon.kr/skin-growths/",
     "info_syr": "https://drjeewon.kr/syringoma/",
@@ -60,9 +61,16 @@ PRICE_GROWTH = [
     ("무제한 제거 · 몸 1부위", "가슴·배·등 상부·등 하부 중 1부위", "300,000원"),
 ]
 PRICE_SYR = [
-    ("한관종 아그네스 · 얼굴 전체 무제한", "눈 밑·눈가·이마 등 얼굴 전체", "상담 후 안내"),
-    ("치료 간격", "보통 3개월 간격, 병변이 깊으면 3회까지", "—"),
-    ("회복 기간", "붉은기·딱지 2~4주", "—"),
+    ("한관종 1개", "아그네스, 10개 미만은 팁 비용 22,000원 별도", "33,000원"),
+    ("한관종 10개 (1회)", "아그네스", "149,000원"),
+    ("한관종 30개 (1회)", "아그네스", "299,000원"),
+    ("한관종 무제한 · 눈 주변", "눈 밑·눈꺼풀·눈가", "399,000원"),
+    ("한관종 무제한 · 얼굴 전체", "눈가 + 관자놀이·이마 등 얼굴 전체", "499,000원"),
+]
+PRICE_SEB = [
+    ("피지선증식증 1개", "아그네스, 10개 미만은 팁 비용 22,000원 별도", "33,000원"),
+    ("피지선증식증 10개 (1회)", "아그네스", "149,000원"),
+    ("피지선증식증 30개 (1회)", "아그네스", "299,000원"),
 ]
 
 # 지역: slug, 이름, 그룹, 오시는 길, 지역 메모

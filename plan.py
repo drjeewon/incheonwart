@@ -8,12 +8,12 @@ FW = "편평사마귀"
 FLAT_INTENTS = {
     "": dict(kw="{R} 편평사마귀", hook="15개 9.9만 원·얼굴 무제한 20만 원", label="한눈에 보기",
              h1="{R} 편평사마귀, 몇 개면 15개 이하 9.9만 원·많으면 부위 무제한 20만 원",
-             answer="편평사마귀는 바이러스로 생기는 납작한 돌기라 긁고 만질수록 번집니다. 후한의원 인천점은 몇 개만 있으면 15개 이하 99,000원, 한 부위에 많이 퍼졌으면 얼굴·목·골반 중 1부위 무제한 200,000원으로 제거하고, 레이저(재생 2주 안팎)와 사율침(재생 약 3일) 중 일정에 맞는 방법을 고릅니다. 제거한 날 습윤밴드를 붙여 다음 날부터 세안과 화장이 가능합니다.",
+             answer="편평사마귀는 바이러스로 생기는 납작한 돌기라 긁고 만질수록 번집니다. 후한의원 인천점은 몇 개만 있으면 15개 이하 99,000원, 한 부위에 많이 퍼졌으면 얼굴·목·골반 중 1부위 무제한 200,000원으로 제거하고, 레이저(재생 얼굴 7일, 목 2주 안팎)와 사율침(재생 약 3일) 중 일정에 맞는 방법을 고릅니다. 제거한 날 습윤밴드를 붙여 다음 날부터 세안과 화장이 가능합니다.",
              secs=["what", "methods", "cost_struct", "downtime", "choose_clinic"], extra=["why_spread", "early", "lookalike", "selfremove"],
              faq=["price", "method", "downtime", "recur", "hanui", "parking"]),
     "removal": dict(kw="{R} 편평사마귀 제거", hook="레이저·사율침, 9.9만 원부터", label="제거 방법",
              h1="{R} 편평사마귀 제거, 레이저와 사율침 중 회복 일정에 맞춰 고르세요",
-             answer="편평사마귀는 CO2 레이저로 얕게 떼거나, 사율침으로 열 없이 조직만 걷어 내는 방법으로 제거합니다. 레이저는 개수가 많을 때 효율적이고 재생이 2주 안팎, 사율침은 회복이 빨라야 할 때 좋고 재생이 약 3일입니다. 후한의원 인천점은 원장이 돌기를 먼저 구분한 뒤 같은 날 제거하며, 15개 이하 99,000원부터입니다.",
+             answer="편평사마귀는 CO2 레이저로 얕게 떼거나, 사율침으로 열 없이 조직만 걷어 내는 방법으로 제거합니다. 레이저는 개수가 많을 때 효율적이고 재생이 얼굴 7일·목 2주 안팎, 사율침은 회복이 빨라야 할 때 좋고 재생이 약 3일입니다. 후한의원 인천점은 원장이 돌기를 먼저 구분한 뒤 같은 날 제거하며, 15개 이하 99,000원부터입니다.",
              secs=["methods", "laser", "saeyul", "process", "pain", "after"], extra=["lookalike", "selfremove", "early"],
              faq=["method", "pain", "same_day", "wash", "price", "scar"]),
     "cost": dict(kw="{R} 편평사마귀 비용", hook="15개 이하 99,000원·무제한 20만 원", label="비용",
@@ -68,7 +68,7 @@ FLAT_INTENTS = {
              faq=["derm", "method", "wash", "price", "same_day"]),
     "laser": dict(kw="{R} 편평사마귀 레이저", hook="CO2 레이저 무제한 20만 원", label="레이저",
              h1="{R} 편평사마귀 레이저, 병변 높이만큼만 얕게 떼는 것이 핵심입니다",
-             answer="편평사마귀는 피부 겉층에 있는 병변이라 CO2 레이저로 높이만큼만 얕게 떼면 됩니다. 깊게 잡을수록 자국이 남기 쉬워 병변마다 에너지를 조절합니다. 후한의원 인천점의 레이저 제거는 15개 이하 99,000원, 무제한 200,000원(얼굴·목·골반)·300,000원(몸)이며 재생은 2주 안팎입니다.",
+             answer="편평사마귀는 피부 겉층에 있는 병변이라 CO2 레이저로 높이만큼만 얕게 떼면 됩니다. 깊게 잡을수록 자국이 남기 쉬워 병변마다 에너지를 조절합니다. 후한의원 인천점의 레이저 제거는 15개 이하 99,000원, 무제한 200,000원(얼굴·목·골반)·300,000원(몸)이며 재생은 얼굴 7일, 목 2주 안팎입니다.",
              secs=["laser", "choose_method", "downtime", "after", "cost_struct"], extra=["saeyul", "pain"],
              faq=["method", "pain", "downtime", "scar", "price"]),
     "recurrence": dict(kw="{R} 편평사마귀 재발", hook="다시 올라올 때 리터치 기준", label="재발",
@@ -143,11 +143,11 @@ FLAT_TOPICS = [
          secs=["what", "why_spread", "early", "selfremove", "when_visit"], faq=["recur", "lookalike", "kids", "price"]),
     dict(slug="flat-wart-removal-method", kw="편평사마귀 제거 방법", hook="레이저 vs 사율침 비교표",
          h1="편평사마귀 제거 방법, 레이저와 사율침의 차이를 표로 비교했습니다",
-         answer="편평사마귀는 CO2 레이저로 얕게 떼거나 사율침으로 열 없이 조직만 걷어 내는 방법으로 제거합니다. 레이저는 재생 2주 안팎으로 개수가 많거나 몸처럼 넓은 부위에, 사율침은 재생 약 3일로 회복이 빨라야 하거나 피부가 얇은 분께 잘 맞습니다.",
+         answer="편평사마귀는 CO2 레이저로 얕게 떼거나 사율침으로 열 없이 조직만 걷어 내는 방법으로 제거합니다. 레이저는 재생 얼굴 7일·목 2주 안팎으로 개수가 많거나 몸처럼 넓은 부위에, 사율침은 재생 약 3일로 회복이 빨라야 하거나 피부가 얇은 분께 잘 맞습니다.",
          secs=["methods", "choose_method", "laser", "saeyul", "selfremove"], faq=["method", "pain", "downtime", "price"]),
-    dict(slug="saeyulchim-vs-laser", kw="사율침 레이저 차이", hook="재생 3일 vs 2주, 가격 비교",
+    dict(slug="saeyulchim-vs-laser", kw="사율침 레이저 차이", hook="재생 3일 vs 얼굴 7일, 가격 비교",
          h1="편평사마귀 사율침과 레이저 차이, 재생 기간과 가격이 다릅니다",
-         answer="사율침은 침으로 편평사마귀 조직만 걷어 내 열 손상이 없고 재생이 약 3일입니다. CO2 레이저는 병변을 얕게 증발시켜 떼고 재생이 2주 안팎입니다. 후한의원 인천점 기준 사율침 무제한(얼굴 또는 목)은 390,000원, 레이저 무제한은 200,000원(얼굴·목·골반)입니다.",
+         answer="사율침은 침으로 편평사마귀 조직만 걷어 내 열 손상이 없고 재생이 약 3일입니다. CO2 레이저는 병변을 얕게 증발시켜 떼고 재생이 얼굴 7일, 목 2주 안팎입니다. 후한의원 인천점 기준 사율침 무제한(얼굴 또는 목)은 390,000원, 레이저 무제한은 200,000원(얼굴·목·골반)입니다.",
          secs=["choose_method", "saeyul", "laser", "downtime"], faq=["method", "price", "downtime", "pain"]),
     dict(slug="flat-wart-vs-skin-tag", kw="편평사마귀 쥐젖 차이", hook="납작하면 사마귀, 매달리면 쥐젖",
          h1="편평사마귀와 쥐젖 차이, 납작하게 붙으면 편평사마귀·말랑하게 매달리면 쥐젖입니다",
@@ -166,14 +166,16 @@ OTHER_PLAN = {
     "milia": {"incheon": ["", "removal", "removal-cost", "extraction", "unlimited", "laser", "clinic", "removal-dermatology", "ophthalmology"],
               "guwol": ["removal"], "songdo": ["removal"]},
     "sk": {"incheon": ["removal", "removal-cost", "unlimited", "removal-dermatology"], "guwol": ["removal"], "bupyeong": ["removal"]},
-    "syr": {"incheon": ["", "removal", "cost", "dermatology", "recurrence"], "guwol": [""], "songdo": [""]},
+    "syr": {"incheon": ["", "removal", "cost", "dermatology", "recurrence"], "guwol": ["", "cost"], "songdo": [""], "bupyeong": [""]},
+    "seb": {"incheon": ["", "removal", "cost", "dermatology"], "guwol": [""], "songdo": [""]},
 }
 
 DIS = {
     "tag": dict(name="쥐젖", slug="skin-tag", price="15개 9.9만 원·무제한 20만 원"),
     "milia": dict(name="비립종", slug="milia", price="15개 9.9만 원·얼굴 무제한 20만 원"),
     "sk": dict(name="검버섯", slug="seborrheic-keratosis", price="15개 9.9만 원·무제한 20만 원"),
-    "syr": dict(name="한관종", slug="syringoma", price="얼굴 전체 무제한·3개월 간격"),
+    "syr": dict(name="한관종", slug="syringoma", price="눈 주변 무제한 39.9만 원"),
+    "seb": dict(name="피지선증식증", slug="sebaceous-hyperplasia", price="1개 3.3만 원"),
 }
 
 # 다른 질환 의도 (D = 질환명)

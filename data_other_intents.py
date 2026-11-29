@@ -6,17 +6,20 @@ SUM = {
     "tag": "쥐젖은 목·겨드랑이·가슴 밑에 말랑하게 매달린 살 돌기로, 저절로 없어지지 않고 옷이나 목걸이에 걸려 불편합니다.",
     "milia": "비립종은 눈가·볼에 생기는 하얗고 단단한 1~2mm 좁쌀로, 각질이 갇힌 것이라 짜도 잘 나오지 않습니다.",
     "sk": "검버섯(지루각화증)은 갈색~흑갈색으로 표면이 거칠고 도톰하게 올라오는 병변으로, 시간이 지나면 커지고 진해지는 경향이 있습니다.",
+    "seb": "피지선증식증은 이마·볼·코에 노란빛으로 올라와 가운데가 오목한 돌기로, 피지선 자체가 커진 것이라 짜도 나오지 않습니다.",
     "syr": "한관종은 눈 밑에 살색의 납작한 돌기가 여러 개 모여 생기는 양성 돌기로, 뿌리가 피부 속 진피에 있어 짜도 나오지 않고 겉만 깎으면 다시 올라오기 쉽습니다.",
 }
 HOW = {
     "tag": "후한의원 인천점은 잘록한 뿌리 두께에 맞춰 레이저 강도를 조절해 제거합니다.",
     "milia": "후한의원 인천점은 얇은 눈가 피부를 최대한 건드리지 않도록 표면을 아주 작게 열어 알갱이만 빼냅니다.",
     "sk": "후한의원 인천점은 두께에 맞춰 층층이 정리해 깔끔하게 떨어지도록 제거합니다.",
+    "seb": "후한의원 인천점은 끝에만 열이 나오는 절연 니들(아그네스)로 커진 피지선만 겨냥해 치료합니다.",
     "syr": "후한의원 인천점은 끝에만 열이 나오는 절연 니들(아그네스)로 겉 피부는 아끼고 깊은 뿌리를 겨냥해, 보통 3개월 간격으로 나눠 치료합니다.",
 }
 PRICE = {
     "tag": GP, "milia": GP, "sk": GP,
-    "syr": "한관종 아그네스는 얼굴 전체 무제한 구성이며, 비용은 개수와 깊이를 보고 상담 때 안내합니다.",
+    "syr": "한관종 아그네스는 1개 33,000원, 10개 149,000원, 30개 299,000원, 눈 주변 무제한 399,000원, 얼굴 전체 무제한 499,000원입니다.",
+    "seb": "피지선증식증 아그네스는 1개 33,000원, 10개 149,000원, 30개 299,000원입니다.",
 }
 HOOK = {
     "tag": {"": "15개 9.9만 원·무제한 20만 원", "removal": "뿌리까지, 15개 9.9만 원부터", "removal-cost": "15개 이하 99,000원·목 무제한 20만 원",
@@ -27,7 +30,8 @@ HOOK = {
               "clinic": "한관종과 구분부터", "removal-dermatology": "한의원 제거 방법·가격 비교", "ophthalmology": "눈꺼풀 비립종 어디서 뺄까"},
     "sk": {"removal": "두께 맞춰 층층이, 9.9만 원부터", "removal-cost": "15개 이하 99,000원·무제한 20만 원",
            "unlimited": "얼굴·손등 20만 원, 몸 30만 원", "removal-dermatology": "한의원 제거 방법·가격 비교"},
-    "syr": {"": "아그네스·얼굴 전체 무제한", "removal": "깊은 뿌리를 겨냥하는 아그네스", "cost": "얼굴 전체 무제한·3개월 간격",
+    "seb": {"": "아그네스 1개 3.3만 원·10개 14.9만 원", "removal": "커진 피지선만 겨냥, 1개 3.3만 원", "cost": "1개 33,000원·10개 149,000원", "dermatology": "한의원 아그네스 치료 비교"},
+    "syr": {"": "눈 주변 무제한 39.9만 원·얼굴 전체 49.9만 원", "removal": "깊은 뿌리를 겨냥하는 아그네스, 10개 14.9만 원", "cost": "1개 3.3만 원·눈 주변 무제한 39.9만 원",
             "dermatology": "한의원 아그네스 치료 비교", "recurrence": "재발이 잦을 때 할 수 있는 것"},
 }
 
@@ -35,14 +39,16 @@ def h1_answer(d, intent, D, R):
     """(h1, answer) 반환. R은 '인천 ' 처럼 뒤에 공백 포함 또는 ''."""
     s, how, p = SUM[d], HOW[d], PRICE[d]
     if intent == "":
-        return (f"{R}{D}, 무엇인지와 {'치료' if d=='syr' else '떼는'} 방법·비용을 한 번에 정리했습니다", f"{s} {how} {p}")
+        return (f"{R}{D}, 무엇인지와 {'치료' if d in ('syr','seb') else '떼는'} 방법·비용을 한 번에 정리했습니다", f"{s} {how} {p}")
     if intent == "removal":
-        lead = {"tag": "뿌리까지 남지 않게 떼는 것이 핵심입니다", "milia": "표면을 작게 열어 알갱이만 빼냅니다",
+        lead = {"seb": "커진 피지선만 겨냥해 줄입니다", "tag": "뿌리까지 남지 않게 떼는 것이 핵심입니다", "milia": "표면을 작게 열어 알갱이만 빼냅니다",
                 "sk": "두께에 맞춰 층층이 정리해야 색이 덜 남습니다", "syr": "겉만 깎지 않고 깊은 뿌리를 겨냥합니다"}[d]
         return (f"{R}{D} 제거, {lead}", f"{s} {how} {p}")
     if intent in ("removal-cost", "cost", "removal-price"):
         if d == "syr":
-            return (f"{R}{D} 비용, 얼굴 전체 무제한으로 치료하고 개수·깊이를 보고 안내합니다", f"{p} {how} 섞여 있는 비립종이나 편평사마귀는 15개 이하 99,000원부터 함께 정리할 수 있습니다.")
+            return (f"{R}{D} 비용, 1개 33,000원·눈 주변 무제한 399,000원·얼굴 전체 499,000원", f"{p} {how} 섞여 있는 비립종이나 편평사마귀는 15개 이하 99,000원부터 함께 정리할 수 있습니다.")
+        if d == "seb":
+            return (f"{R}{D} 비용, 1개 33,000원·10개 149,000원·30개 299,000원", f"{p} 10개 미만은 팁 비용 22,000원이 별도입니다. {how}")
         return (f"{R}{D} 제거 비용, 15개 이하 99,000원·부위 무제한 200,000원", f"{p} 몇 개뿐이면 15개 이하 구성이, 한 부위에 많으면 무제한 구성이 부담이 적습니다. {how}")
     if intent == "unlimited":
         return (f"{R}{D} 무제한, 고른 부위 안에서는 개수 상관없이 정리합니다", f"{D} 무제한은 고른 한 부위 안의 병변을 개수 제한 없이 제거하는 구성입니다. 후한의원 인천점 기준 얼굴·양 손등·목·골반 중 1부위 200,000원, 가슴·배·등 상부·등 하부 중 1부위 300,000원이며, 쥐젖·비립종·검버섯이 섞여 있어도 같은 구성으로 함께 정리합니다. {how}")
@@ -54,7 +60,7 @@ def h1_answer(d, intent, D, R):
         return (f"{R}{D} 병원, 가까운 곳 중에서 이 네 가지를 확인하세요", f"{s} 어디서 떼든 다른 돌기와 구분해 주는지, 뿌리까지 정리하는지, 비용 구성이 분명한지, 떼고 난 뒤 관리를 안내하는지를 확인하세요. 후한의원 인천점은 한의원이며 인천터미널역 2번 출구 앞에 있습니다. {p}")
     if intent in ("removal-dermatology", "dermatology"):
         kw = "제거 피부과" if intent == "removal-dermatology" else "피부과"
-        return (f"{R}{D} {kw}를 알아보신다면, 한의원에서 하는 방법과 비용도 함께 보세요", f"{D}은 피부과에서도, 한의원에서도 {'치료' if d=='syr' else '제거'}합니다. 후한의원 인천점은 피부과가 아닌 한의원입니다. {how} {p}")
+        return (f"{R}{D} {kw}를 알아보신다면, 한의원에서 하는 방법과 비용도 함께 보세요", f"{D}은 피부과에서도, 한의원에서도 {'치료' if d in ('syr','seb') else '제거'}합니다. 후한의원 인천점은 피부과가 아닌 한의원입니다. {how} {p}")
     if intent == "extraction":
         return (f"{R}{D} 압출, 집에서 짜지 말고 표면을 작게 열어 빼세요", f"{s} 손이나 바늘로 짜면 알갱이는 안 나오고 상처와 색소만 남기 쉽습니다. {how} {p}")
     if intent == "laser":
@@ -76,6 +82,7 @@ SECS = {
               "clinic": ["vs_syr", "what", "how", "cost"], "removal-dermatology": ["how", "eye", "cost", "vs_syr"], "ophthalmology": ["eye", "how", "after", "cost"]},
     "sk": {"removal": ["how", "check", "after", "what"], "removal-cost": ["cost", "how", "check"], "unlimited": ["cost", "what", "after"],
            "removal-dermatology": ["check", "how", "cost", "after"]},
+    "seb": {"": ["what", "vs", "how", "cost", "after"], "removal": ["how", "vs", "after", "cost"], "cost": ["cost", "how", "after"], "dermatology": ["how", "vs", "cost", "after"]},
     "syr": {"": ["what", "how", "co2", "downtime", "cost"], "removal": ["how", "co2", "downtime", "check"], "cost": ["cost", "how", "downtime"],
             "dermatology": ["how", "check", "co2", "cost"], "recurrence": ["recur", "co2", "how", "downtime"]},
 }
@@ -83,5 +90,6 @@ FAQS = {
     "tag": ["price", "thread", "large", "recur", "wash", "derm"],
     "milia": ["price", "squeeze", "syr", "makeup", "recur", "eye"],
     "sk": ["price", "once", "mark", "hand", "cancer"],
+    "seb": ["price", "acne", "squeeze", "recur", "downtime"],
     "syr": ["price", "times", "downtime", "recur", "co2", "derm"],
 }

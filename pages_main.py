@@ -51,7 +51,7 @@ def main_pages(c):
 </section>
 
 <section class="band"><div class="wrap"><p class="eyebrow">SPECIAL TREATMENT</p><h2>한 가지 방법으로만 떼지 않습니다</h2>
-<div class="two"><div class="mcard"><span>CO2 LASER</span><h3>레이저 무제한</h3><p>병변 높이만큼만 얕게 떼어 냅니다. 개수가 많거나 넓은 부위에 효율적이고 재생은 2주 안팎입니다.</p><b>15개 99,000원 · 무제한 200,000원~</b></div>
+<div class="two"><div class="mcard"><span>CO2 LASER</span><h3>레이저 무제한</h3><p>병변 높이만큼만 얕게 떼어 냅니다. 개수가 많거나 넓은 부위에 효율적이고 재생은 얼굴 7일, 목 2주 안팎입니다.</p><b>15개 99,000원 · 무제한 200,000원~</b></div>
 <div class="mcard"><span>SAEYUL ACUPUNCTURE</span><h3>사율침 무제한</h3><p>가는 침으로 조직만 걷어 내 주변 피부에 열 손상이 없습니다. 재생 약 3일, 피부가 얇거나 일정이 급한 분께.</p><b>얼굴 또는 목 390,000원</b></div></div>
 <p><a class="btn sm" href="/treatment/">시술방법 자세히 →</a></p></div></section>
 
@@ -78,19 +78,20 @@ def main_pages(c):
     sl_faq = [O.FAQ_TAG["price"], O.FAQ_MILIA["squeeze"], O.FAQ_SK["cancer"], O.FAQ_SYR["times"], O.FAQ_TAG["thread"], F.FAQ["lookalike"]]
     body = f"""
 <section class="hero sm"><div class="wrap"><p class="eyebrow">SKIN LESIONS</p>
-<h1>인천 쥐젖 · 비립종 · 검버섯 · 한관종<br><em>15개 9.9만 원 · 부위 무제한 20만 원</em></h1>
+<h1>인천 쥐젖 · 비립종 · 검버섯 · 한관종 · 피지선증식증<br><em>15개 9.9만 원 · 부위 무제한 20만 원</em></h1>
 <p class="lead">비슷해 보여도 뿌리 모양과 깊이가 모두 다릅니다. 하나씩 구분한 뒤 쥐젖은 뿌리 두께, 비립종은 알갱이 깊이, 검버섯은 두께, 한관종은 깊은 뿌리에 맞춰 정리합니다.</p>
 <div class="btns"><a class="btn y" href="{CLINIC['booking']}" target="_blank" rel="noopener">네이버 예약</a><a class="btn w" href="#price">비용 보기</a></div></div></section>
 <section class="wrap blk"><div class="lesions">
 <div id="skin-tag"><p class="eyebrow">SKIN TAG</p><h2>쥐젖</h2>{md(O.TAG['what'][1])}{md(O.TAG['how'][1])}<p><a href="/guide/incheon-skin-tag-removal/">인천 쥐젖 제거 →</a> · <a href="/guide/incheon-skin-tag-removal-cost/">쥐젖 제거 비용 →</a></p></div>
 <div id="milia"><p class="eyebrow">MILIA</p><h2>비립종</h2>{md(O.MILIA['what'][1])}{md(O.MILIA['how'][1])}<p><a href="/guide/incheon-milia/">인천 비립종 →</a> · <a href="/guide/incheon-milia-extraction/">비립종 압출 →</a></p></div>
 <div id="seborrheic-keratosis"><p class="eyebrow">SEBORRHEIC KERATOSIS</p><h2>검버섯</h2>{md(O.SK['what'][1])}{md(O.SK['how'][1])}{md(O.SK['check'][1])}<p><a href="/guide/incheon-seborrheic-keratosis-removal/">인천 검버섯 제거 →</a></p></div>
-<div id="syringoma"><p class="eyebrow">SYRINGOMA</p><h2>한관종</h2>{md(O.SYR['what'][1])}{md(O.SYR['how'][1])}<p><a href="/guide/incheon-syringoma/">인천 한관종 →</a> · <a href="/guide/incheon-syringoma-recurrence/">한관종 재발 →</a></p></div>
+<div id="syringoma"><p class="eyebrow">SYRINGOMA</p><h2>한관종</h2>{md(O.SYR['what'][1])}{md(O.SYR['how'][1])}<p><a href="/guide/incheon-syringoma/">인천 한관종 →</a> · <a href="/guide/incheon-syringoma-cost/">한관종 비용 →</a></p></div>
+<div id="sebaceous-hyperplasia"><p class="eyebrow">SEBACEOUS HYPERPLASIA</p><h2>피지선증식증</h2>{md(O.SEB['what'][1])}{md(O.SEB['how'][1])}<p><a href="/guide/incheon-sebaceous-hyperplasia/">인천 피지선증식증 →</a> · <a href="/guide/incheon-sebaceous-hyperplasia-cost/">피지선증식증 비용 →</a></p></div>
 </div></section>
 <section class="band"><div class="wrap"><p class="eyebrow">DIFFERENCE</p><h2>비슷해 보여도 다릅니다</h2>{md(S['lookalike'][1])}{md(O.MILIA['vs_syr'][1])}</div></section>
-<section class="wrap blk" id="price"><p class="eyebrow">PRICE</p><h2>쥐젖·비립종·검버섯 비용</h2>{c['price_table'](PRICE_GROWTH, '쥐젖·비립종·검버섯 (섞어서 계산)')}{c['price_table'](PRICE_SYR, '한관종 아그네스')}
+<section class="wrap blk" id="price"><p class="eyebrow">PRICE</p><h2>쥐젖·비립종·검버섯 비용</h2>{c['price_table'](PRICE_GROWTH, '쥐젖·비립종·검버섯 (섞어서 계산)')}{c['price_table'](PRICE_SYR, '한관종 아그네스')}{c['price_table'](PRICE_SEB, '피지선증식증 아그네스')}
 <p class="muted">색이 여러 가지로 섞이거나, 모양이 비대칭이거나, 빠르게 커지고 피가 나는 병변은 제거보다 피부과 조직검사로 진단을 먼저 받으시도록 안내합니다.</p></section>
-<section class="wrap blk"><h2>쥐젖·비립종·검버섯·한관종 가이드</h2>{guide_list(lambda g: g['group'] in ('tag','milia','sk','syr'))}</section>
+<section class="wrap blk"><h2>쥐젖·비립종·검버섯·한관종 가이드</h2>{guide_list(lambda g: g['group'] in ('tag','milia','sk','syr','seb'))}</section>
 <section class="wrap blk">{c['faq_html'](sl_faq)}</section>
 {c['cta_block'](IC['tag'], '쥐젖·비립종·검버섯 시술 페이지')}"""
     out.append(("/skin-lesions/", page("/skin-lesions/", "인천 쥐젖·비립종·검버섯·한관종 제거 | 15개 9.9만 원·무제한 20만 원",
@@ -106,7 +107,7 @@ def main_pages(c):
 <section class="wrap blk"><h2>편평사마귀</h2>{c['price_table'](PRICE_FLAT, '편평사마귀 제거')}{md(S['cost_calc'][1])}{md(S['unlimited_scope'][1])}</section>
 <section class="band"><div class="wrap"><h2>리터치</h2>{md(S['retouch'][1])}</div></section>
 <section class="wrap blk"><h2>쥐젖 · 비립종 · 검버섯</h2>{c['price_table'](PRICE_GROWTH, '섞어서 계산')}<p>편평사마귀와 쥐젖이 함께 있는 목은 함께 보고 더 맞는 구성을 말씀드립니다.</p>
-<h2>한관종</h2>{c['price_table'](PRICE_SYR, '한관종 아그네스')}</section>
+<h2>한관종</h2>{c['price_table'](PRICE_SYR, '한관종 아그네스')}<h2>피지선증식증</h2>{c['price_table'](PRICE_SEB, '피지선증식증 아그네스')}</section>
 <section class="wrap blk"><h2>지역별 비용 안내</h2>{guide_list(lambda g: g['dis']=='flat' and g['slug'].endswith('-cost'))}</section>
 <section class="wrap blk">{c['faq_html'](pr_faq)}</section>
 {c['cta_block'](IC['flat'], '편평사마귀 시술 페이지')}"""
@@ -122,13 +123,13 @@ def main_pages(c):
 <p class="lead">병변의 크기와 깊이, 개수, 피부 두께, 회복에 쓸 수 있는 시간을 보고 방법을 고릅니다.</p></div></section>
 <section class="wrap blk">{sec('methods')}{sec('laser')}{sec('saeyul')}{sec('choose_method')}</section>
 <section class="band"><div class="wrap">{sec('process')}{sec('pain')}</div></section>
-<section class="wrap blk"><h2>한관종은 아그네스로</h2>{md(O.SYR['how'][1])}{md(O.SYR['co2'][1])}
+<section class="wrap blk"><h2>한관종 · 피지선증식증은 아그네스로</h2>{md(O.SYR['how'][1])}{md(O.SYR['co2'][1])}
 <h2>쥐젖 · 비립종 · 검버섯은 병변별로</h2><ul><li><b>쥐젖</b>: 잘록한 뿌리 두께에 맞춰 레이저 강도 조절</li><li><b>비립종</b>: 표면을 아주 작게 열어 알갱이만 빼냄</li><li><b>검버섯</b>: 두께에 맞춰 층층이 정리</li></ul></section>
 <section class="wrap blk">{sec('doctor')}</section>
 <section class="wrap blk">{c['faq_html'](tr_faq)}</section>
 {c['cta_block'](IC['flat'], '편평사마귀 시술 페이지')}"""
-    out.append(("/treatment/", page("/treatment/", "편평사마귀 시술방법 | 레이저 재생 2주·사율침 재생 약 3일",
-                "편평사마귀 시술방법: CO2 레이저로 병변 높이만큼 얕게, 사율침으로 열 없이 조직만 걷어 냅니다. 재생 레이저 2주 안팎, 사율침 약 3일. 한관종은 아그네스.",
+    out.append(("/treatment/", page("/treatment/", "편평사마귀 시술방법 | 레이저 재생 얼굴 7일·사율침 약 3일",
+                "편평사마귀 시술방법: CO2 레이저로 병변 높이만큼 얕게, 사율침으로 열 없이 조직만 걷어 냅니다. 재생 레이저 얼굴 7일·목 2주 안팎, 사율침 약 3일. 한관종은 아그네스.",
                 body, [c['faq_schema'](tr_faq)], [("HOME", "/"), ("시술방법", "/treatment/")])))
 
     # ------------------------------------------------ AFTERCARE
@@ -140,7 +141,7 @@ def main_pages(c):
 <section class="wrap blk">{sec('downtime')}{sec('after')}
 <div class="tbl"><table><thead><tr><th>시기</th><th>피부 모습</th></tr></thead><tbody>
 <tr><td>당일</td><td>작은 상처, 습윤밴드 부착</td></tr><tr><td>다음 날~</td><td>밴드 붙인 채 세안·화장</td></tr>
-<tr><td>사율침 약 3일 / 레이저 약 2주</td><td>새살이 덮이고 밴드 졸업</td></tr><tr><td>이후 몇 주~몇 달</td><td>분홍빛·연한 갈색이 점점 옅어짐</td></tr></tbody></table></div>
+<tr><td>사율침 약 3일 / 레이저 얼굴 7일·목 2주 안팎</td><td>새살이 덮이고 밴드 졸업</td></tr><tr><td>이후 몇 주~몇 달</td><td>분홍빛·연한 갈색이 점점 옅어짐</td></tr></tbody></table></div>
 <p class="muted">같은 시술이라도 얼굴이 가장 빠르고, 목·가슴·등·골반 순으로 얼굴에서 멀수록 회복이 느립니다.</p></section>
 <section class="band"><div class="wrap"><h2>상황별 관리법</h2>{guide_list(lambda g: g['group']=='after', 'glist two')}</div></section>
 <section class="wrap blk">{c['faq_html'](af_faq)}</section>
@@ -154,14 +155,14 @@ def main_pages(c):
     reg_blocks = ""
     for rk, r in REGIONS.items():
         reg_blocks += f"<h3>{r['name']}</h3>" + guide_list(lambda g, rk=rk: g['region'] == rk and g['dis'] == 'flat')
-    oth = "".join(f"<h3>{DIS[d]['name']}</h3>" + guide_list(lambda g, d=d: g['group'] == d) for d in ("tag", "milia", "sk", "syr"))
+    oth = "".join(f"<h3>{DIS[d]['name']}</h3>" + guide_list(lambda g, d=d: g['group'] == d) for d in ("tag", "milia", "sk", "syr", "seb"))
     body = f"""
 <section class="hero sm"><div class="wrap"><p class="eyebrow">TREATMENT GUIDE</p>
 <h1>치료가이드<br><em>편평사마귀 · 쥐젖 · 비립종 · 검버섯 · 한관종</em></h1>
 <p class="lead">진료실에서 자주 받는 질문을 지역별·상황별로 정리했습니다. 모든 글은 김지원 대표원장이 검토했습니다.</p></div></section>
 <section class="wrap blk">{''.join(f'<h2>{n}</h2>' + guide_list(f) for n, f in groups)}</section>
 <section class="wrap blk"><h2>지역별 편평사마귀</h2>{reg_blocks}</section>
-<section class="wrap blk"><h2>쥐젖 · 비립종 · 검버섯 · 한관종</h2>{oth}</section>
+<section class="wrap blk"><h2>쥐젖 · 비립종 · 검버섯 · 한관종 · 피지선증식증</h2>{oth}</section>
 {c['cta_block'](IC['flat'], '편평사마귀 시술 페이지')}"""
     out.append(("/guide/", page("/guide/", "편평사마귀 치료가이드 | 지역별·시술 후 관리 질문 모음",
                 "편평사마귀 치료가이드: 인천·구월동·송도·부평·부천 등 지역별 비용과 오시는 길, 세안·화장·사우나 등 시술 후 관리, 쥐젖·비립종·검버섯·한관종 안내.",

@@ -255,9 +255,9 @@ def make_flat_general():
                   sections=flat_sections(t["secs"]), faqs=[F.FAQ[k] for k in t["faq"]],
                   group="flat", region=None, dis="flat", label=t["kw"], ic=("편평사마귀 제거 안내", IC["flat"]))
 
-POOLS = {"tag": (O.TAG, O.FAQ_TAG), "milia": (O.MILIA, O.FAQ_MILIA), "sk": (O.SK, O.FAQ_SK), "syr": (O.SYR, O.FAQ_SYR)}
+POOLS = {"tag": (O.TAG, O.FAQ_TAG), "milia": (O.MILIA, O.FAQ_MILIA), "sk": (O.SK, O.FAQ_SK), "syr": (O.SYR, O.FAQ_SYR), "seb": (O.SEB, O.FAQ_SEB)}
 IC_OF = {"tag": ("쥐젖·비립종·검버섯 제거 안내", IC["tag"]), "milia": ("쥐젖·비립종·검버섯 제거 안내", IC["tag"]),
-         "sk": ("쥐젖·비립종·검버섯 제거 안내", IC["tag"]), "syr": ("한관종 아그네스 안내", IC["syr"])}
+         "sk": ("쥐젖·비립종·검버섯 제거 안내", IC["tag"]), "syr": ("한관종 아그네스 안내", IC["syr"]), "seb": ("피지선증식증 아그네스 안내", IC["seb"])}
 
 def make_other():
     for d, regions in OTHER_PLAN.items():
@@ -324,7 +324,9 @@ def price_for(dis):
     if dis == "flat":
         return price_table(PRICE_FLAT, "편평사마귀 제거 비용 (후한의원 인천점)")
     if dis == "syr":
-        return price_table(PRICE_SYR, "한관종 치료 안내")
+        return price_table(PRICE_SYR, "한관종 아그네스 비용 (후한의원 인천점)")
+    if dis == "seb":
+        return price_table(PRICE_SEB, "피지선증식증 아그네스 비용 (후한의원 인천점)")
     return price_table(PRICE_GROWTH, "쥐젖·비립종·검버섯 제거 비용 (후한의원 인천점)")
 
 def render_guide(g):
@@ -338,7 +340,7 @@ def render_guide(g):
         desc += " " + st
     path = f"/guide/{g['slug']}/"
     grp_name = {"region": "지역별 편평사마귀", "flat": "편평사마귀 알아보기", "after": "시술·회복관리",
-                "tag": "쥐젖", "milia": "비립종", "sk": "검버섯", "syr": "한관종"}[g["group"]]
+                "tag": "쥐젖", "milia": "비립종", "sk": "검버섯", "syr": "한관종", "seb": "피지선증식증"}[g["group"]]
     rel_html, rel = related_cards(g)
     body_secs = "".join(f"<section class=art><h2>{esc(h)}</h2>{b}</section>" for h, b in g["sections"])
     intro = f"<p class=intro>{esc(g['intro'])}</p>" if g["intro"] else ""
@@ -379,6 +381,7 @@ def sources(dis):
         "tag": [("Skin tags - NHS", "https://www.nhs.uk/conditions/skin-tags/"), ("Skin tags - DermNet", "https://dermnetnz.org/topics/skin-tag")],
         "milia": [("Milium, milia - DermNet", "https://dermnetnz.org/topics/milia")],
         "sk": [("Seborrhoeic keratosis - DermNet", "https://dermnetnz.org/topics/seborrhoeic-keratosis"), ("지루각화증 - 대한피부과학회", "https://www.derma.or.kr/new/general/disease.php")],
+        "seb": [("Sebaceous hyperplasia - DermNet", "https://dermnetnz.org/topics/sebaceous-hyperplasia")],
         "syr": [("Syringoma - DermNet", "https://dermnetnz.org/topics/syringoma"), ("Syringomas Treated by Intralesional Insulated Needles - Annals of Dermatology 2010", "https://doi.org/10.5021/ad.2010.22.3.367")],
     }
     return "".join(f'<li><a href="{u}" target="_blank" rel="noopener nofollow">{esc(n)}</a></li>' for n, u in S.get(dis, S["flat"]))
