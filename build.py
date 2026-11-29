@@ -69,7 +69,7 @@ def clinic_schema():
     days = {"월·화·목·금": ["Monday", "Tuesday", "Thursday", "Friday"], "토요일": ["Saturday"]}
     return {
         "@type": ["MedicalClinic", "LocalBusiness"], "@id": CLINIC_ID, "name": CLINIC["name"],
-        "url": DOMAIN + "/", "telephone": CLINIC["tel"], "image": DOMAIN + "/static/og.jpg",
+        "url": DOMAIN + "/", "telephone": CLINIC["tel"], "image": DOMAIN + "/static/og-text.jpg",
         "medicalSpecialty": "Dermatology", "priceRange": "₩99,000~",
         "address": {"@type": "PostalAddress", "streetAddress": CLINIC["street"], "addressLocality": CLINIC["locality"],
                     "addressRegion": CLINIC["region"], "addressCountry": "KR"},
@@ -110,14 +110,18 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_title=None):
 <meta property="og:title" content="{esc(og_title or title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/static/og.jpg">
+<meta property="og:image" content="{DOMAIN}/static/og-text.jpg">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2ec">
 {verify}
 <link rel="icon" href="/static/favicon.ico">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <link rel="stylesheet" href="/static/style.css?v={CSS_V}">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -382,7 +386,7 @@ def render_guide(g):
          "inLanguage": "ko-KR", "lastReviewed": UPDATED, "reviewedBy": {"@id": DOCTOR_ID}, "about": {"@type": "MedicalCondition", "name": DIS[g["dis"]]["name"] if g["dis"] in DIS else "편평사마귀"},
          "isPartOf": {"@id": DOMAIN + "/#site"}},
         {"@type": "Article", "headline": g["h1"][:110], "description": desc, "datePublished": UPDATED, "dateModified": UPDATED,
-         "author": {"@id": DOCTOR_ID}, "publisher": {"@id": CLINIC_ID}, "mainEntityOfPage": DOMAIN + path, "image": DOMAIN + "/static/og.jpg"},
+         "author": {"@id": DOCTOR_ID}, "publisher": {"@id": CLINIC_ID}, "mainEntityOfPage": DOMAIN + path, "image": DOMAIN + "/static/og-text.jpg"},
         doctor_schema(), faq_schema(g["faqs"]),
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{DOMAIN}/guide/{x['slug']}/", "name": x["kw"]} for i, x in enumerate(rel)]},
     ]
