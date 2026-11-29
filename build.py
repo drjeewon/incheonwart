@@ -270,15 +270,29 @@ def make_other():
                 h1, ans = OI.h1_answer(d, it, D, R + " ")
                 if rk != "incheon":
                     ans += " " + region_sentence(rk)
+                import random
+                rnd = random.Random(seed(slug))
+                keys = list(OI.SECS[d][it])
+                rest = [k for k in pool if k not in keys]
+                if rest:
+                    keys.append(rnd.choice(rest))
+                tail = keys[1:]; rnd.shuffle(tail); keys = keys[:1] + tail
+                for gk in rnd.sample(list(O.GEN), 2):
+                    keys.insert(rnd.randint(1, len(keys)), "G:" + gk)
                 secs = []
-                for k in OI.SECS[d][it]:
+                for k in keys:
+                    if k.startswith("G:"):
+                        h, t = O.GEN[k[2:]]
+                        secs.append((h, md(t.replace("{D}", D)))); continue
                     if k.startswith("F:"):
                         secs.append((F.S[k[2:]][0], md(F.S[k[2:]][1])))
                     else:
                         secs.append((pool[k][0], md(pool[k][1])))
-                faqs = [fq[k] for k in OI.FAQS[d]] + region_faq(rk)
+                fk = list(OI.FAQS[d]); rnd.shuffle(fk)
+                faqs = [fq[k] for k in fk[:4]] + region_faq(rk)
+                intro = rnd.choice(O.OTHER_INTRO).replace("{R}", R).replace("{D}", D)
                 add_guide(slug=slug, kw=fill(OTHER_INTENTS[it]["kw"].replace("{D}", D), R), hook=OI.HOOK[d][it],
-                          h1=tidy(h1), answer=tidy(ans), intro="", sections=secs, faqs=faqs, group=d, region=rk, dis=d,
+                          h1=tidy(h1), answer=tidy(ans), intro=intro, sections=secs, faqs=faqs, group=d, region=rk, dis=d,
                           label=OTHER_INTENTS[it]["label"], ic=IC_OF[d])
 
 def make_aftercare():

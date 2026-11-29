@@ -99,28 +99,7 @@ FLAT_INTENTS = {
 }
 
 # 지역별로 만들 의도
-FLAT_PLAN = {
-    "incheon": ["", "removal", "cost", "price", "removal-cost", "unlimited", "unlimited-removal", "clinic",
-                "korean-medicine-clinic", "hospital", "dermatology", "removal-dermatology", "laser",
-                "recurrence", "face", "neck", "eye", "saeyulchim"],
-    "guwol": ["", "removal", "cost", "unlimited", "clinic", "dermatology", "korean-medicine-clinic"],
-    "namdong": ["", "removal", "cost", "unlimited", "clinic"],
-    "songdo": ["", "removal", "cost", "unlimited", "clinic", "dermatology"],
-    "yeonsu": ["", "removal", "cost", "unlimited", "clinic"],
-    "bupyeong": ["", "removal", "cost", "unlimited", "clinic", "dermatology"],
-    "bucheon": ["", "removal", "cost", "unlimited", "clinic", "dermatology"],
-    "gyeyang": ["", "removal", "cost", "clinic"],
-    "juan": ["", "removal", "cost", "clinic"],
-    "cheongna": ["", "removal", "cost", "clinic"],
-    "ganseok": ["", "cost", "clinic"],
-    "mansu": ["", "cost", "clinic"],
-    "nonhyeon": ["", "cost", "clinic"],
-    "michuhol": ["", "cost", "clinic"],
-    "geomdan": ["", "cost", "clinic"],
-    "siheung": ["", "cost", "clinic"],
-    "seogu": ["", "cost", "clinic"],
-    "terminal": ["", "cost"],
-}
+FLAT_PLAN = {rk: list(FLAT_INTENTS.keys()) for rk in REGIONS}
 
 # 지역 없는 편평사마귀 일반 페이지: slug → intent (+덮어쓸 값)
 FLAT_GENERAL = [
@@ -160,17 +139,16 @@ FLAT_TOPICS = [
 ]
 
 # 다른 질환: (지역, slug 접미, 의도키)
-OTHER_PLAN = {
-    # "인천/구월동 쥐젖 제거"는 ic(i=10478)가 이미 상위 → 여기선 뺌
-    "tag": {"incheon": ["removal-cost", "removal-price", "unlimited", "clinic", "korean-medicine-clinic", "hospital", "removal-dermatology"],
-            "songdo": ["removal"], "bupyeong": ["removal"], "bucheon": ["removal"]},
-    "milia": {"incheon": ["", "removal", "removal-cost", "extraction", "unlimited", "laser", "clinic", "removal-dermatology", "ophthalmology"],
-              "guwol": ["removal"], "songdo": ["removal"]},
-    "sk": {"incheon": ["removal", "removal-cost", "unlimited", "removal-dermatology"], "guwol": ["removal"], "bupyeong": ["removal"]},
-    # 한관종·피지선증식증: "인천/구월동 ○○" 대표 검색어는 ic 홈페이지 몫. 여기선 비용·피부과·재발·다른 지역만.
-    "syr": {"incheon": ["cost", "dermatology", "recurrence"], "songdo": [""], "bupyeong": [""], "bucheon": [""]},
-    "seb": {"incheon": ["cost", "dermatology"], "songdo": [""], "bupyeong": [""]},
+# 쥐젖·비립종·검버섯·한관종·피지선증식증: 인천·구월동·인천터미널은 ic 홈페이지 몫이라 빼고, 나머지 지역은 전부.
+OTHER_REGIONS = [k for k in REGIONS if k not in ("incheon", "guwol", "terminal")]
+OTHER_INTENT_SET = {
+    "tag": ["removal", "removal-cost", "unlimited", "korean-medicine-clinic", "removal-dermatology"],
+    "milia": ["", "removal", "removal-cost", "extraction", "removal-dermatology"],
+    "sk": ["removal", "removal-cost", "removal-dermatology"],
+    "syr": ["", "removal", "cost", "dermatology", "recurrence"],
+    "seb": ["", "removal", "cost", "dermatology"],
 }
+OTHER_PLAN = {d: {rk: its for rk in OTHER_REGIONS} for d, its in OTHER_INTENT_SET.items()}
 
 DIS = {
     "tag": dict(name="쥐젖", slug="skin-tag", price="15개 9.9만 원·무제한 20만 원"),
