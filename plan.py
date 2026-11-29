@@ -140,7 +140,7 @@ FLAT_TOPICS = [
 
 # 다른 질환: (지역, slug 접미, 의도키)
 # 쥐젖·비립종·검버섯·한관종·피지선증식증: 인천·구월동·인천터미널은 ic 홈페이지 몫이라 빼고, 나머지 지역은 전부.
-OTHER_REGIONS = [k for k in REGIONS if k not in ("incheon", "guwol", "terminal")]
+OTHER_REGIONS = ["namdong", "ganseok", "mansu", "nonhyeon", "yeonsu", "songdo", "bupyeong", "juan", "gyeyang", "seogu"]  # 지원 선택 11-29
 OTHER_INTENT_SET = {
     "tag": ["removal", "removal-cost", "unlimited", "korean-medicine-clinic", "removal-dermatology"],
     "milia": ["", "removal", "removal-cost", "extraction", "removal-dermatology"],
