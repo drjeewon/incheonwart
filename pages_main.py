@@ -82,7 +82,7 @@ def main_pages(c):
 <p class="lead">비슷해 보여도 뿌리 모양과 깊이가 모두 다릅니다. 하나씩 구분한 뒤 쥐젖은 뿌리 두께, 비립종은 알갱이 깊이, 검버섯은 두께, 한관종은 깊은 뿌리에 맞춰 정리합니다.</p>
 <div class="btns"><a class="btn y" href="{CLINIC['booking']}" target="_blank" rel="noopener">네이버 예약</a><a class="btn w" href="#price">비용 보기</a></div></div></section>
 <section class="wrap blk"><div class="lesions">
-<div id="skin-tag"><p class="eyebrow">SKIN TAG</p><h2>쥐젖</h2>{md(O.TAG['what'][1])}{md(O.TAG['how'][1])}<p><a href="/guide/incheon-skin-tag-removal/">인천 쥐젖 제거 →</a> · <a href="/guide/incheon-skin-tag-removal-cost/">쥐젖 제거 비용 →</a></p></div>
+<div id="skin-tag"><p class="eyebrow">SKIN TAG</p><h2>쥐젖</h2>{md(O.TAG['what'][1])}{md(O.TAG['how'][1])}<p><a href="https://ic.hooclinic.co.kr/clinicPrice/clinicView.php?i=10478" target="_blank" rel="noopener">쥐젖 제거 안내 →</a> · <a href="/guide/incheon-skin-tag-removal-cost/">쥐젖 제거 비용 →</a></p></div>
 <div id="milia"><p class="eyebrow">MILIA</p><h2>비립종</h2>{md(O.MILIA['what'][1])}{md(O.MILIA['how'][1])}<p><a href="/guide/incheon-milia/">인천 비립종 →</a> · <a href="/guide/incheon-milia-extraction/">비립종 압출 →</a></p></div>
 <div id="seborrheic-keratosis"><p class="eyebrow">SEBORRHEIC KERATOSIS</p><h2>검버섯</h2>{md(O.SK['what'][1])}{md(O.SK['how'][1])}{md(O.SK['check'][1])}<p><a href="/guide/incheon-seborrheic-keratosis-removal/">인천 검버섯 제거 →</a></p></div>
 <div id="syringoma"><p class="eyebrow">SYRINGOMA</p><h2>한관종</h2>{md(O.SYR['what'][1])}{md(O.SYR['how'][1])}<p><a href="https://ic.hooclinic.co.kr/clinicPrice/clinicView.php?i=9314" target="_blank" rel="noopener">한관종 아그네스 안내 →</a> · <a href="/guide/incheon-syringoma-cost/">한관종 비용 →</a></p></div>

@@ -161,8 +161,9 @@ FLAT_TOPICS = [
 
 # 다른 질환: (지역, slug 접미, 의도키)
 OTHER_PLAN = {
-    "tag": {"incheon": ["removal", "removal-cost", "removal-price", "unlimited", "clinic", "korean-medicine-clinic", "hospital", "removal-dermatology"],
-            "guwol": ["removal", "removal-cost"], "songdo": ["removal"], "bupyeong": ["removal"], "bucheon": ["removal"]},
+    # "인천/구월동 쥐젖 제거"는 ic(i=10478)가 이미 상위 → 여기선 뺌
+    "tag": {"incheon": ["removal-cost", "removal-price", "unlimited", "clinic", "korean-medicine-clinic", "hospital", "removal-dermatology"],
+            "songdo": ["removal"], "bupyeong": ["removal"], "bucheon": ["removal"]},
     "milia": {"incheon": ["", "removal", "removal-cost", "extraction", "unlimited", "laser", "clinic", "removal-dermatology", "ophthalmology"],
               "guwol": ["removal"], "songdo": ["removal"]},
     "sk": {"incheon": ["removal", "removal-cost", "unlimited", "removal-dermatology"], "guwol": ["removal"], "bupyeong": ["removal"]},
