@@ -166,8 +166,9 @@ OTHER_PLAN = {
     "milia": {"incheon": ["", "removal", "removal-cost", "extraction", "unlimited", "laser", "clinic", "removal-dermatology", "ophthalmology"],
               "guwol": ["removal"], "songdo": ["removal"]},
     "sk": {"incheon": ["removal", "removal-cost", "unlimited", "removal-dermatology"], "guwol": ["removal"], "bupyeong": ["removal"]},
-    "syr": {"incheon": ["", "removal", "cost", "dermatology", "recurrence"], "guwol": ["", "cost"], "songdo": [""], "bupyeong": [""]},
-    "seb": {"incheon": ["", "removal", "cost", "dermatology"], "guwol": [""], "songdo": [""]},
+    # 한관종·피지선증식증: "인천/구월동 ○○" 대표 검색어는 ic 홈페이지 몫. 여기선 비용·피부과·재발·다른 지역만.
+    "syr": {"incheon": ["cost", "dermatology", "recurrence"], "songdo": [""], "bupyeong": [""], "bucheon": [""]},
+    "seb": {"incheon": ["cost", "dermatology"], "songdo": [""], "bupyeong": [""]},
 }
 
 DIS = {
