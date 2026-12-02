@@ -25,7 +25,7 @@ def main_pages(c):
 <h1>인천 편평사마귀<br><em>부위 무제한 제거</em> 얼굴 20만 원</h1>
 <p class="lead">작고 납작하게 번지는 편평사마귀부터 함께 보이는 쥐젖·비립종까지. 원장이 돌기를 하나씩 구분하고, 레이저와 사율침 중 회복 일정에 맞는 방법으로 제거합니다.</p>
 <div class="btns"><a class="btn y" href="{CLINIC['booking']}" target="_blank" rel="noopener">네이버 예약</a><a class="btn w" href="/price/">비용 확인하기</a></div>
-<ul class="stats"><li><b>원장 직접</b><span>상담 · 구분 · 시술 · 경과 확인</span></li><li><b>2가지 방법</b><span>CO2 레이저 · 열 없는 사율침</span></li><li><b>다음 날</b><span>습윤밴드 붙인 채 세안·화장</span></li></ul>
+<ul class="stats"><li><b>원장 직접</b><span>상담 · 구분 · 시술</span></li><li><b>2가지 방법</b><span>CO2 레이저 · 열 없는 사율침</span></li><li><b>다음 날</b><span>습윤밴드 붙인 채 세안·화장</span></li></ul>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -177,7 +177,7 @@ def main_pages(c):
 <p class="lead">후한의원 인천점은 인천 구월동, 인천터미널역 2번 출구 앞에 있는 한의원입니다. 여드름·흉터·색소와 함께 편평사마귀·쥐젖·비립종·검버섯·한관종 같은 피부 돌기를 진료합니다.</p></div></section>
 <section class="wrap blk doc" id="doctor"><img src="/static/doctor-portrait.webp" alt="후한의원 인천점 김지원 대표원장" width="320" height="400" loading="lazy">
 <div><p class="eyebrow">DOCTOR</p><h2>김지원 대표원장</h2>
-<p>헷갈리는 돌기를 먼저 구분하고, 꼭 필요한 것만 필요한 깊이만큼 떼는 것을 원칙으로 합니다. 상담부터 시술, 2주 뒤 경과 확인까지 원장이 직접 합니다.</p>
+<p>헷갈리는 돌기를 먼저 구분하고, 꼭 필요한 것만 필요한 깊이만큼 떼는 것을 원칙으로 합니다. 상담부터 시술까지 원장이 직접 합니다.</p>
 <h3>약력</h3><ul>{career}</ul><h3>학회 활동</h3><ul>{mem}</ul>
 <p><a href="{CLINIC['info_site']}" target="_blank" rel="noopener">김지원 원장의 피부 이야기 (drjeewon.kr) →</a></p></div></section>
 <section class="band"><div class="wrap"><h2>진료 원칙</h2><ol><li>헷갈리는 피부를 먼저 구분합니다.</li><li>원장이 상담부터 시술까지 직접 합니다.</li><li>병변과 일정에 맞는 방법을 고릅니다(레이저·사율침·아그네스).</li><li>자꾸 재발하면 몸 상태도 함께 봅니다.</li><li>꼭 필요한 것만, 순서대로 안내합니다.</li></ol></div></section>

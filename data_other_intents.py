@@ -90,6 +90,6 @@ FAQS = {
     "tag": ["price", "thread", "large", "recur", "wash", "derm"],
     "milia": ["price", "squeeze", "syr", "makeup", "recur", "eye"],
     "sk": ["price", "once", "mark", "hand", "cancer"],
-    "seb": ["price", "acne", "squeeze", "recur", "downtime"],
+    "seb": ["price", "times", "acne", "squeeze", "recur", "downtime"],
     "syr": ["price", "times", "downtime", "recur", "co2", "derm"],
 }
