@@ -18,7 +18,7 @@ def main_pages(c):
     region_links = "".join(f'<a href="/guide/{k}-flat-wart/">{v["name"]}</a>' for k, v in REGIONS.items())
 
     # ------------------------------------------------ HOME
-    home_faq = [F.FAQ[k] for k in ["price", "unlimited", "method", "wash", "recur", "hanui", "retouch", "parking"]]
+    home_faq = [F.FAQ[k] for k in ["price", "unlimited", "method", "wash", "allergy", "recur", "hanui", "retouch", "parking"]]
     body = f"""
 <section class="hero"><div class="wrap">
 <p class="eyebrow">INCHEON FLAT WART · 후한의원 인천점</p>
@@ -133,7 +133,7 @@ def main_pages(c):
                 body, [c['faq_schema'](tr_faq)], [("HOME", "/"), ("시술방법", "/treatment/")])))
 
     # ------------------------------------------------ AFTERCARE
-    af_faq = [F.FAQ[k] for k in ["wash", "downtime", "sauna", "scar"]]
+    af_faq = [F.FAQ[k] for k in ["wash", "allergy", "downtime", "sauna", "scar"]]
     body = f"""
 <section class="hero sm"><div class="wrap"><p class="eyebrow">AFTER CARE</p>
 <h1>편평사마귀 제거 후 관리<br><em>다음 날 세안·화장, 1주는 열·땀 조심</em></h1>

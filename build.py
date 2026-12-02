@@ -228,7 +228,7 @@ def make_flat_regional():
             intro = F.REGION_INTRO[sd % len(F.REGION_INTRO)].replace("{R}", R)
             faq_keys = cfg["faq"][:2] + rnd.sample([k for k in F.FAQ if k not in cfg["faq"][:2]], 4)
             add_guide(slug=slug, kw=kw, hook=cfg["hook"], h1=fill(cfg["h1"], R), answer=answer, intro=intro,
-                      sections=flat_sections(keys), faqs=[F.FAQ[k] for k in faq_keys] + region_faq(rk),
+                      sections=flat_sections(keys), faqs=[F.FAQ[k] for k in faq_keys if k != "allergy"] + [F.FAQ["allergy"]] + region_faq(rk),
                       group="region", region=rk, dis="flat", label=cfg["label"], ic=("편평사마귀 제거 안내", IC["flat"]))
 
 def region_sentence(rk):
@@ -252,7 +252,7 @@ def make_flat_general():
         kw = fill(cfg["kw"], "")
         h1 = fill(cfg["h1"], "")
         add_guide(slug=slug, kw=kw, hook=cfg["hook"], h1=h1, answer=cfg["answer"], intro="",
-                  sections=flat_sections(keys), faqs=[F.FAQ[k] for k in cfg["faq"]] + [F.FAQ["hours"]],
+                  sections=flat_sections(keys), faqs=[F.FAQ[k] for k in cfg["faq"]] + [F.FAQ["allergy"], F.FAQ["hours"]],
                   group="flat", region=None, dis="flat", label=cfg["label"], ic=("편평사마귀 제거 안내", IC["flat"]))
     for t in FLAT_TOPICS:
         add_guide(slug=t["slug"], kw=t["kw"], hook=t["hook"], h1=t["h1"], answer=t["answer"], intro="",
@@ -303,6 +303,8 @@ def make_aftercare():
     for a in AFTERCARE:
         secs = [(h, md(b)) for h, b in a["sections"]]
         faqs = list(a["faq"]) + [F.FAQ["wash"] if "washing" not in a["slug"] else F.FAQ["sauna"], F.FAQ["downtime"]]
+        if a["slug"].startswith("flat") and "duoderm" not in a["slug"]:
+            faqs.append(F.FAQ["allergy"])
         add_guide(slug=a["slug"], kw=a["kw"], hook=a["hook"], h1=a["h1"], answer=a["answer"], intro="",
                   sections=secs, faqs=faqs, group="after", region=None, dis="flat" if a["slug"].startswith("flat") else "tag",
                   label=a["kw"].replace("편평사마귀 제거 후 ", ""), ic=("편평사마귀 제거 안내", IC["flat"]))
